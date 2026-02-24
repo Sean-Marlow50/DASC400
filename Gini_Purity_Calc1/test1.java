@@ -29,8 +29,12 @@ public class test1 {
         double amount = Type1 + Type2;
 
         double Gini = (Math.pow((Type1 / amount), 2) + Math.pow((Type2 / amount), 2));
+        double Entropy = entropyCalc(Type1, Type2, amount);
         System.out.print("The gini score for this node is ");
         System.out.printf("%.3f", Gini);
+        System.out.println();
+        System.out.print("The Entropy value for this node is ");
+        System.out.printf("%.3f", Entropy);
         System.out.println();
     }
 
@@ -45,5 +49,15 @@ public class test1 {
         }else{
             return check;
         }
+    }
+
+    //Calculate the entropy score for given child nodes
+    public static Double entropyCalc(double type1, double type2, double total){
+        return -1 * ((type1/total) * log2(type1,total) + (type2/total) * log2(type2,total));
+    }
+
+    //helper to entropyCalc, calculates for log base 2
+    private static Double log2(double type, double total){
+        return Math.log(type/total) / Math.log(2);
     }
 }
